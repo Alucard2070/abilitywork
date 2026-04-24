@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AbilityWork — Қазақстандағы инклюзивті жұмыс орындары</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --blue-900:#0a2540;--blue-800:#1a3a60;--blue-700:#1e4d8c;--blue-600:#2563b0;
+  --blue-500:#3b82d8;--blue-400:#60a5e8;--blue-100:#dbeeff;--blue-50:#eef6ff;
+  --yellow-500:#f5c518;--yellow-400:#fdd23c;--yellow-300:#ffe569;--yellow-100:#fff9d6;--yellow-50:#fffdf0;
+  --green-600:#16a34a;--green-50:#f0fdf4;--green-100:#dcfce7;
+  --red-600:#dc2626;--red-50:#fef2f2;--red-100:#fee2e2;
+  --gray-900:#111827;--gray-800:#1f2937;--gray-700:#374151;--gray-600:#4b5563;
+  --gray-500:#6b7280;--gray-300:#d1d5db;--gray-200:#e5e7eb;--gray-100:#f3f4f6;--gray-50:#f9fafb;
+  --white:#ffffff;
+  --focus-ring:0 0 0 3px var(--yellow-400);
+  --font-body:'Atkinson Hyperlegible',sans-serif;
+  --font-ui:'Space Grotesk',sans-serif;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:18px;scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--gray-50);color:var(--gray-900);line-height:1.7;min-height:100vh;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.skip-link{position:absolute;top:-100%;left:1rem;background:var(--yellow-400);color:var(--blue-900);font-family:var(--font-ui);font-weight:700;padding:.75rem 1.5rem;border-radius:var(--radius-md);text-decoration:none;z-index:9999;font-size:1rem;transition:top .2s;}
+.skip-link:focus{top:1rem;}
+a{color:var(--blue-600);}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+img{max-width:100%;display:block;}
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+.page{display:none;}.page.active{display:block;}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--blue-900);position:sticky;top:0;z-index:100;border-bottom:3px solid var(--yellow-400);}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.5rem;max-width:1200px;margin:0 auto;gap:1rem;}
+.logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-family:var(--font-ui);}
+.logo-icon{width:38px;height:38px;background:var(--yellow-400);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:var(--blue-900);flex-shrink:0;}
+.logo-text{color:var(--white);font-size:1.2rem;font-weight:600;}
+.logo-text span{color:var(--yellow-400);}
+.nav-links{display:flex;align-items:center;gap:.25rem;}
+.nav-link{color:var(--blue-100);font-family:var(--font-ui);font-size:.95rem;padding:.5rem .85rem;border-radius:var(--radius-sm);text-decoration:none;background:none;border:none;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;}
+.nav-link:hover{background:var(--blue-800);color:var(--white);}
+.nav-link.active{color:var(--yellow-400);font-weight:600;}
+.nav-cta{background:var(--yellow-400);color:var(--blue-900);font-family:var(--font-ui);font-weight:700;font-size:.95rem;padding:.5rem 1.25rem;border-radius:var(--radius-md);border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:background .15s,transform .1s;}
+.nav-cta:hover{background:var(--yellow-300);transform:translateY(-1px);}
+.hamburger{display:none;background:none;border:2px solid var(--blue-400);border-radius:var(--radius-sm);padding:.4rem .6rem;color:var(--white);font-size:1.3rem;cursor:pointer;line-height:1;}
+.mobile-nav{display:none;background:var(--blue-800);padding:1rem;flex-direction:column;gap:.5rem;}
+.mobile-nav.open{display:flex;}
+.mobile-nav .nav-link{font-size:1.05rem;padding:.75rem 1rem;}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.hamburger{display:block;}}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--blue-900) 0%,var(--blue-700) 100%);padding:4rem 0 3rem;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:50px;background:var(--gray-50);clip-path:ellipse(55% 100% at 50% 100%);}
+.hero-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(245,197,24,.2);border:1px solid var(--yellow-400);color:var(--yellow-300);border-radius:999px;font-family:var(--font-ui);font-size:.85rem;font-weight:500;padding:.3rem .9rem;margin-bottom:1.5rem;}
+.hero h1{font-family:var(--font-ui);font-size:clamp(1.8rem,5vw,3rem);font-weight:700;color:var(--white);line-height:1.2;max-width:750px;margin-bottom:1rem;}
+.hero h1 em{color:var(--yellow-400);font-style:normal;}
+.hero p{color:var(--blue-100);font-size:1.1rem;max-width:580px;margin-bottom:2rem;}
+.search-bar{background:var(--white);border-radius:var(--radius-lg);padding:.6rem;display:flex;gap:.5rem;max-width:680px;box-shadow:0 4px 24px rgba(0,0,0,.15);}
+.search-bar input{flex:1;border:none;outline:none;font-family:var(--font-body);font-size:1rem;padding:.5rem .75rem;color:var(--gray-900);background:transparent;}
+.search-bar input::placeholder{color:var(--gray-500);}
+.search-bar button{background:var(--blue-700);color:var(--white);border:none;border-radius:var(--radius-md);padding:.65rem 1.5rem;font-family:var(--font-ui);font-weight:600;font-size:1rem;cursor:pointer;transition:background .15s;}
+.search-bar button:hover{background:var(--blue-600);}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;}
+.hero-stat{color:var(--blue-100);font-size:.95rem;}
+.hero-stat strong{color:var(--yellow-400);display:block;font-size:1.5rem;font-family:var(--font-ui);}
+
+/* ── FILTER BAR ── */
+.filter-bar{background:var(--white);border-bottom:1px solid var(--gray-300);padding:1rem 0;position:sticky;top:71px;z-index:90;}
+.filter-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;}
+.filter-label{font-family:var(--font-ui);font-size:.9rem;font-weight:600;color:var(--gray-700);}
+.filter-chip{background:var(--gray-100);border:1px solid var(--gray-300);border-radius:999px;padding:.35rem 1rem;font-family:var(--font-ui);font-size:.875rem;cursor:pointer;transition:all .15s;color:var(--gray-700);}
+.filter-chip:hover{border-color:var(--blue-500);color:var(--blue-700);background:var(--blue-50);}
+.filter-chip.selected{background:var(--blue-700);color:var(--white);border-color:var(--blue-700);}
+
+/* ── MAIN LAYOUT ── */
+.main-layout{max-width:1200px;margin:2rem auto;padding:0 1.5rem;display:grid;grid-template-columns:280px 1fr;gap:2rem;}
+@media(max-width:900px){.main-layout{grid-template-columns:1fr;}}
+.sidebar{display:flex;flex-direction:column;gap:1rem;}
+.sidebar-card{background:var(--white);border:1px solid var(--gray-300);border-radius:var(--radius-lg);padding:1.25rem;}
+.sidebar-card h3{font-family:var(--font-ui);font-size:.95rem;font-weight:600;color:var(--gray-900);margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:2px solid var(--yellow-400);}
+.sidebar-select{width:100%;padding:.5rem .75rem;border:1px solid var(--gray-300);border-radius:var(--radius-sm);font-family:var(--font-body);font-size:.95rem;color:var(--gray-900);background:var(--white);cursor:pointer;margin-bottom:.5rem;}
+.sidebar-select:last-child{margin-bottom:0;}
+.access-tag{display:inline-flex;align-items:center;gap:.3rem;background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-100);border-radius:999px;font-size:.8rem;padding:.2rem .65rem;margin:.2rem;cursor:pointer;transition:all .15s;font-family:var(--font-ui);}
+.access-tag:hover,.access-tag.selected{background:var(--blue-700);color:var(--white);border-color:var(--blue-700);}
+
+/* ── JOB CARDS ── */
+.jobs-grid{display:flex;flex-direction:column;gap:1rem;}
+.job-card{background:var(--white);border:1.5px solid var(--gray-300);border-radius:var(--radius-lg);padding:1.5rem;cursor:pointer;transition:border-color .15s,box-shadow .15s;position:relative;}
+.job-card:hover{border-color:var(--blue-500);box-shadow:0 4px 20px rgba(37,99,176,.1);}
+.job-card:focus-within{border-color:var(--blue-600);}
+.job-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;}
+.company-logo{width:48px;height:48px;border-radius:var(--radius-sm);background:var(--blue-900);color:var(--yellow-400);display:flex;align-items:center;justify-content:center;font-family:var(--font-ui);font-weight:700;font-size:1rem;flex-shrink:0;}
+.job-title{font-family:var(--font-ui);font-size:1.1rem;font-weight:600;color:var(--blue-800);margin-bottom:.2rem;}
+.job-company{color:var(--gray-600);font-size:.95rem;}
+.job-salary{font-family:var(--font-ui);font-weight:700;color:var(--blue-700);font-size:.95rem;white-space:nowrap;}
+.job-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem;font-size:.875rem;color:var(--gray-600);}
+.meta-item{display:flex;align-items:center;gap:.3rem;}
+.job-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem;}
+.tag{background:var(--gray-100);color:var(--gray-700);border-radius:999px;font-size:.8rem;padding:.2rem .65rem;font-family:var(--font-ui);}
+.job-access{display:flex;flex-wrap:wrap;gap:.4rem;}
+.access-badge{background:var(--yellow-100);color:var(--blue-900);border:1px solid var(--yellow-400);border-radius:999px;font-size:.78rem;padding:.15rem .65rem;font-family:var(--font-ui);font-weight:500;}
+.job-type-badge{background:var(--blue-100);color:var(--blue-800);border-radius:999px;font-size:.8rem;padding:.2rem .7rem;font-family:var(--font-ui);font-weight:600;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-ui);font-weight:600;font-size:1rem;padding:.7rem 1.5rem;border-radius:var(--radius-md);border:2px solid transparent;cursor:pointer;transition:all .15s;text-decoration:none;}
+.btn-primary{background:var(--blue-700);color:var(--white);border-color:var(--blue-700);}
+.btn-primary:hover{background:var(--blue-800);border-color:var(--blue-800);}
+.btn-secondary{background:var(--white);color:var(--blue-700);border-color:var(--blue-700);}
+.btn-secondary:hover{background:var(--blue-50);}
+.btn-yellow{background:var(--yellow-400);color:var(--blue-900);border-color:var(--yellow-400);}
+.btn-yellow:hover{background:var(--yellow-300);}
+.btn-danger{background:var(--red-50);color:var(--red-600);border-color:var(--red-100);}
+.btn-danger:hover{background:var(--red-100);}
+.btn-lg{font-size:1.1rem;padding:.85rem 2rem;}
+.btn-sm{font-size:.875rem;padding:.45rem 1rem;}
+
+/* ── MODALS ── */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(10,37,64,.75);z-index:1000;align-items:center;justify-content:center;padding:1rem;}
+.modal-backdrop.open{display:flex;}
+.modal{background:var(--white);border-radius:var(--radius-xl);padding:2rem;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.modal-title{font-family:var(--font-ui);font-size:1.35rem;font-weight:700;color:var(--blue-900);}
+.modal-close{background:var(--gray-100);border:none;border-radius:var(--radius-sm);width:36px;height:36px;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;color:var(--gray-700);transition:background .15s;}
+.modal-close:hover{background:var(--gray-300);}
+.tab-bar{display:flex;border:1px solid var(--gray-300);border-radius:var(--radius-md);overflow:hidden;margin-bottom:1.5rem;}
+.tab-btn{flex:1;padding:.6rem;font-family:var(--font-ui);font-size:.9rem;background:var(--gray-50);border:none;cursor:pointer;font-weight:500;color:var(--gray-600);transition:all .15s;}
+.tab-btn.active{background:var(--blue-700);color:var(--white);font-weight:600;}
+
+/* ── FORMS ── */
+.form-group{margin-bottom:1.1rem;}
+.form-label{display:block;font-family:var(--font-ui);font-size:.9rem;font-weight:600;color:var(--gray-800);margin-bottom:.4rem;}
+.form-input,.form-select,.form-textarea{width:100%;padding:.65rem .85rem;border:1.5px solid var(--gray-300);border-radius:var(--radius-md);font-family:var(--font-body);font-size:1rem;color:var(--gray-900);background:var(--white);transition:border-color .15s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue-600);outline:none;box-shadow:var(--focus-ring);}
+.form-textarea{resize:vertical;min-height:100px;}
+.form-error{color:#c0392b;font-size:.875rem;margin-top:.3rem;display:none;}
+.form-hint{font-size:.8rem;color:var(--gray-500);margin-top:.3rem;}
+.role-selector{display:flex;gap:.75rem;}
+.role-option{flex:1;border:2px solid var(--gray-300);border-radius:var(--radius-md);padding:.75rem;text-align:center;cursor:pointer;transition:all .15s;font-family:var(--font-ui);}
+.role-option.selected{border-color:var(--blue-700);background:var(--blue-50);}
+.role-option span{font-size:1.5rem;display:block;margin-bottom:.25rem;}
+.role-option strong{font-size:.9rem;color:var(--blue-900);}
+.checkbox-group{display:flex;flex-direction:column;gap:.5rem;}
+.checkbox-item{display:flex;align-items:center;gap:.6rem;font-size:.95rem;cursor:pointer;}
+.checkbox-item input{width:18px;height:18px;cursor:pointer;accent-color:var(--blue-700);}
+
+/* ── JOB DETAIL MODAL ── */
+.job-detail-modal{max-width:680px;}
+.jd-header{background:var(--blue-900);margin:-2rem -2rem 1.5rem;padding:2rem;border-radius:var(--radius-xl) var(--radius-xl) 0 0;}
+.jd-title{font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:.25rem;}
+.jd-company{color:var(--blue-100);font-size:1rem;}
+.jd-salary{color:var(--yellow-400);font-family:var(--font-ui);font-weight:700;font-size:1.1rem;margin-top:.5rem;}
+.jd-section{margin-bottom:1.25rem;}
+.jd-section h4{font-family:var(--font-ui);font-size:1rem;font-weight:600;color:var(--blue-800);margin-bottom:.5rem;border-left:3px solid var(--yellow-400);padding-left:.5rem;}
+.jd-section p{color:var(--gray-700);font-size:.95rem;}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;gap:.5rem;}
+.toast{background:var(--blue-900);color:var(--white);border-left:4px solid var(--yellow-400);border-radius:var(--radius-md);padding:.75rem 1.25rem;font-family:var(--font-ui);font-size:.95rem;animation:slideIn .3s ease,fadeOut .3s ease 2.7s forwards;max-width:360px;}
+.toast.success{border-color:#27ae60;}
+.toast.error{border-color:#e74c3c;}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes fadeOut{to{opacity:0;transform:translateX(100%)}}
+
+/* ── FEATURES ── */
+.features{background:var(--white);padding:3rem 0;margin:2rem 0;}
+.section-heading{font-family:var(--font-ui);font-size:1.6rem;font-weight:700;color:var(--blue-900);text-align:center;margin-bottom:.5rem;}
+.section-sub{text-align:center;color:var(--gray-600);font-size:1rem;margin-bottom:2rem;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;}
+.feature-card{text-align:center;padding:1.5rem 1.25rem;border:1px solid var(--gray-300);border-radius:var(--radius-lg);transition:border-color .15s,transform .15s;}
+.feature-card:hover{border-color:var(--blue-500);transform:translateY(-3px);}
+.feature-icon{width:56px;height:56px;background:var(--blue-50);border-radius:var(--radius-md);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.feature-card h3{font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--blue-900);margin-bottom:.4rem;}
+.feature-card p{font-size:.9rem;color:var(--gray-600);}
+
+/* ── PAGE LAYOUTS ── */
+.page-container{max-width:1200px;margin:2rem auto;padding:0 1.5rem;}
+.page-header{margin-bottom:2rem;}
+.page-header h1{font-family:var(--font-ui);font-size:1.8rem;font-weight:700;color:var(--blue-900);}
+.page-header p{color:var(--gray-600);margin-top:.25rem;}
+
+/* ── DASHBOARD ── */
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem;}
+.stat-card{background:var(--white);border:1px solid var(--gray-300);border-radius:var(--radius-lg);padding:1.25rem;display:flex;align-items:center;gap:1rem;}
+.stat-icon{width:48px;height:48px;border-radius:var(--radius-md);background:var(--blue-50);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;}
+.stat-label{font-size:.85rem;color:var(--gray-500);font-family:var(--font-ui);}
+.stat-value{font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--blue-900);}
+
+/* ── SECTION CARDS ── */
+.section-card{background:var(--white);border:1px solid var(--gray-300);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.5rem;}
+.section-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:2px solid var(--yellow-400);}
+.section-card-header h3{font-family:var(--font-ui);font-size:1.05rem;font-weight:700;color:var(--blue-900);}
+
+/* ── PROFILE ── */
+.profile-hero{background:linear-gradient(135deg,var(--blue-900),var(--blue-700));padding:2.5rem 1.5rem;border-radius:var(--radius-xl);margin-bottom:2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.profile-avatar{width:80px;height:80px;border-radius:50%;background:var(--yellow-400);color:var(--blue-900);display:flex;align-items:center;justify-content:center;font-family:var(--font-ui);font-weight:700;font-size:1.8rem;flex-shrink:0;border:4px solid rgba(255,255,255,.3);}
+.profile-name{font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--white);}
+.profile-role-badge{display:inline-flex;align-items:center;gap:.3rem;background:rgba(253,210,60,.2);border:1px solid var(--yellow-400);color:var(--yellow-300);border-radius:999px;font-size:.85rem;padding:.25rem .8rem;font-family:var(--font-ui);margin-top:.4rem;}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:700px){.profile-grid{grid-template-columns:1fr;}}
+.info-row{display:flex;gap:.5rem;padding:.6rem 0;border-bottom:1px solid var(--gray-100);}
+.info-label{font-family:var(--font-ui);font-size:.85rem;font-weight:600;color:var(--gray-500);min-width:140px;}
+.info-value{font-size:.95rem;color:var(--gray-800);}
+
+/* ── EMPLOYER PAGE ── */
+.employer-hero{background:linear-gradient(135deg,var(--blue-900),var(--blue-700));padding:4rem 0 3rem;position:relative;overflow:hidden;}
+.employer-hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:50px;background:var(--gray-50);clip-path:ellipse(55% 100% at 50% 100%);}
+.employer-hero-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+.employer-hero h1{font-family:var(--font-ui);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--white);line-height:1.2;margin-bottom:1rem;}
+.employer-hero h1 em{color:var(--yellow-400);font-style:normal;}
+.employer-hero p{color:var(--blue-100);font-size:1.05rem;max-width:560px;margin-bottom:2rem;}
+.step-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin:2.5rem 0;}
+.step-card{background:var(--white);border:1px solid var(--gray-300);border-radius:var(--radius-lg);padding:1.5rem;position:relative;}
+.step-number{width:36px;height:36px;background:var(--blue-700);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-ui);font-weight:700;font-size:1rem;margin-bottom:1rem;}
+.step-card h3{font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--blue-900);margin-bottom:.4rem;}
+.step-card p{font-size:.9rem;color:var(--gray-600);}
+
+/* ── RESOURCES ── */
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:2rem;}
+.resource-card{background:var(--white);border:1px solid var(--gray-300);border-radius:var(--radius-lg);padding:1.5rem;transition:border-color .15s,transform .15s;}
+.resource-card:hover{border-color:var(--blue-500);transform:translateY(-2px);}
+.resource-icon{width:52px;height:52px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem;}
+.resource-card h3{font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--blue-900);margin-bottom:.5rem;}
+.resource-card p{font-size:.9rem;color:var(--gray-600);margin-bottom:1rem;}
+.resource-tag{display:inline-block;background:var(--blue-50);color:var(--blue-700);border-radius:999px;font-size:.75rem;padding:.15rem .6rem;font-family:var(--font-ui);margin:.15rem;}
+.law-item{padding:1rem;border:1px solid var(--gray-200);border-radius:var(--radius-md);margin-bottom:.75rem;}
+.law-item h4{font-family:var(--font-ui);font-size:.95rem;font-weight:700;color:var(--blue-800);margin-bottom:.25rem;}
+.law-item p{font-size:.875rem;color:var(--gray-600);}
+.law-badge{display:inline-block;background:var(--yellow-100);color:var(--blue-900);border:1px solid var(--yellow-400);border-radius:999px;font-size:.75rem;padding:.1rem .6rem;font-family:var(--font-ui);margin-bottom:.5rem;}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:2rem 0;}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr;}}
+.team-card{background:var(--white);border:1px solid var(--gray-300);border-radius:var(--radius-lg);padding:1.25rem;display:flex;align-items:center;gap:1rem;}
+.team-avatar{width:52px;height:52px;border-radius:50%;background:var(--blue-700);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:var(--font-ui);font-weight:700;font-size:1rem;flex-shrink:0;}
+.team-name{font-family:var(--font-ui);font-weight:700;color:var(--blue-900);}
+.team-role{font-size:.85rem;color:var(--gray-500);}
+.research-stat{text-align:center;padding:1.5rem;background:var(--blue-50);border-radius:var(--radius-lg);border:1px solid var(--blue-100);}
+.research-stat .big-num{font-family:var(--font-ui);font-size:2.5rem;font-weight:700;color:var(--blue-700);}
+.research-stat p{font-size:.9rem;color:var(--gray-600);}
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{content:'';position:absolute;left:.5rem;top:0;bottom:0;width:2px;background:var(--gray-300);}
+.timeline-item{position:relative;margin-bottom:1.5rem;}
+.timeline-dot{position:absolute;left:-1.65rem;top:.4rem;width:12px;height:12px;border-radius:50%;background:var(--blue-700);border:2px solid var(--white);box-shadow:0 0 0 2px var(--blue-700);}
+.timeline-item h4{font-family:var(--font-ui);font-size:.95rem;font-weight:700;color:var(--blue-900);}
+.timeline-item p{font-size:.875rem;color:var(--gray-600);}
+.timeline-date{font-size:.8rem;color:var(--blue-600);font-family:var(--font-ui);font-weight:600;}
+
+/* ── APPLY COUNTER BADGE ── */
+.apply-counter{display:inline-flex;align-items:center;justify-content:center;background:var(--yellow-400);color:var(--blue-900);border-radius:999px;font-family:var(--font-ui);font-weight:700;font-size:.75rem;min-width:20px;height:20px;padding:0 5px;margin-left:.3rem;}
+
+/* ── JOB MANAGE ROW ── */
+.manage-job-row{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem;}
+.manage-job-info{flex:1;min-width:200px;}
+.manage-job-title{font-family:var(--font-ui);font-weight:700;color:var(--blue-800);font-size:.95rem;}
+.manage-job-meta{font-size:.825rem;color:var(--gray-500);}
+.manage-job-actions{display:flex;gap:.5rem;flex-shrink:0;}
+.status-badge{border-radius:999px;font-size:.75rem;padding:.15rem .7rem;font-family:var(--font-ui);font-weight:600;}
+.status-active{background:var(--green-100);color:var(--green-600);}
+.status-paused{background:var(--gray-100);color:var(--gray-600);}
+
+/* ── FOOTER ── */
+.footer{background:var(--blue-900);color:var(--blue-100);padding:2.5rem 0 1.5rem;margin-top:3rem;}
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;margin-bottom:2rem;}
+.footer-col h4{font-family:var(--font-ui);font-size:.9rem;font-weight:700;color:var(--yellow-400);margin-bottom:.75rem;}
+.footer-col a{display:block;color:var(--blue-100);text-decoration:none;font-size:.875rem;margin-bottom:.4rem;transition:color .15s;}
+.footer-col a:hover{color:var(--yellow-300);}
+.footer-bottom{border-top:1px solid var(--blue-800);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.85rem;}
+.footer-note{color:var(--blue-400);}
+
+/* ── USER MENU ── */
+.user-menu{position:relative;}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:var(--yellow-400);color:var(--blue-900);display:flex;align-items:center;justify-content:center;font-family:var(--font-ui);font-weight:700;font-size:.85rem;cursor:pointer;border:2px solid var(--yellow-300);}
+.user-dropdown{display:none;position:absolute;right:0;top:calc(100% + 8px);background:var(--white);border:1px solid var(--gray-300);border-radius:var(--radius-lg);padding:.5rem;min-width:210px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:200;}
+.user-dropdown.open{display:block;}
+.user-dropdown-item{display:block;padding:.55rem .85rem;border-radius:var(--radius-sm);font-size:.9rem;color:var(--gray-700);cursor:pointer;font-family:var(--font-ui);background:none;border:none;width:100%;text-align:left;transition:background .1s;}
+.user-dropdown-item:hover{background:var(--gray-100);}
+.user-dropdown-item.danger{color:#c0392b;}
+
+#live-region{position:absolute;left:-9999px;}
+@media(max-width:600px){.hero{padding:2.5rem 0;}.hero h1{font-size:1.6rem;}.search-bar{flex-direction:column;}.hero-stats{gap:1.25rem;}}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Басты мазмұнға өту</a>
+<div id="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar" role="navigation" aria-label="Басты навигация">
+  <div class="navbar-inner">
+    <a class="logo" href="#" onclick="showPage('home')" aria-label="AbilityWork басты беті">
+      <div class="logo-icon" aria-hidden="true">AW</div>
+      <span class="logo-text">Ability<span>Work</span></span>
+    </a>
+    <div class="nav-links" role="list">
+      <a role="listitem" class="nav-link active" id="nav-home" href="#" onclick="showPage('home');return false;">Жұмыс орындары</a>
+      <a role="listitem" class="nav-link" id="nav-employers" href="#" onclick="showPage('employers');return false;">Жұмыс берушілерге</a>
+      <a role="listitem" class="nav-link" id="nav-resources" href="#" onclick="showPage('resources');return false;">Ресурстар</a>
+      <a role="listitem" class="nav-link" id="nav-about" href="#" onclick="showPage('about');return false;">Біз туралы</a>
+      <a role="listitem" class="nav-link" id="nav-dashboard" href="#" onclick="showPage('dashboard');return false;" style="display:none;">Басқару тақтасы</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.75rem;">
+      <div id="auth-buttons" style="display:flex;gap:.5rem;">
+        <button class="nav-link" onclick="openModal('login')">Кіру</button>
+        <button class="nav-cta" onclick="openModal('register')">Тіркелу</button>
+      </div>
+      <div id="user-menu-area" style="display:none;" class="user-menu">
+        <button class="user-avatar" id="user-avatar-btn" aria-label="Пайдаланушы мәзірі" aria-expanded="false" aria-haspopup="true" onclick="toggleUserMenu()">?</button>
+        <div class="user-dropdown" id="user-dropdown" role="menu">
+          <button class="user-dropdown-item" onclick="showPage('dashboard');toggleUserMenu();">Басқару тақтасы</button>
+          <button class="user-dropdown-item" onclick="showPage('profile');toggleUserMenu();">Менің профилім</button>
+          <hr style="border:none;border-top:1px solid var(--gray-300);margin:.3rem 0;"/>
+          <button class="user-dropdown-item danger" onclick="logout()">Шығу</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" onclick="toggleMobileNav()" aria-label="Мобильді мәзір" aria-expanded="false" id="hamburger-btn">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Мобильді навигация">
+    <a class="nav-link" href="#" onclick="showPage('home');toggleMobileNav();return false;">Жұмыс орындары</a>
+    <a class="nav-link" href="#" onclick="showPage('employers');toggleMobileNav();return false;">Жұмыс берушілерге</a>
+    <a class="nav-link" href="#" onclick="showPage('resources');toggleMobileNav();return false;">Ресурстар</a>
+    <a class="nav-link" href="#" onclick="showPage('about');toggleMobileNav();return false;">Біз туралы</a>
+  </div>
+</nav>
+
+<main id="main-content">
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- БЕТ: БАСТЫ                                                            -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-inner">
+      <div class="hero-badge">♿ Қазақстанның инклюзивті жұмыс платформасы</div>
+      <h1 id="hero-heading">Шектеулік жоқ, тек <em>мүмкіндік</em> бар!</h1>
+      <p>AbilityWork мүгедектігі бар мамандарды инклюзивті жалдау саясатын ұстанатын жұмыс берушілермен байланыстырады.</p>
+      <div class="search-bar" role="search">
+        <label for="search-input" class="sr-only">Жұмыс атауы немесе кілтсөз бойынша іздеу</label>
+        <input type="search" id="search-input" placeholder="Жұмыс атауы, дағды немесе кілтсөз…" />
+        <button onclick="searchJobs()">Іздеу</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="stat-jobs">..</strong>Ашық вакансия</div>
+        <div class="hero-stat"><strong id="stat-employers">8</strong>Инклюзивті жұмыс беруші</div>
+        <div class="hero-stat"><strong id="stat-placed">140+</strong>Жұмысқа орналастырылды</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="filter-bar" role="region" aria-label="Жұмыс сүзгілері">
+    <div class="filter-inner">
+      <span class="filter-label" id="filter-label">Сүзгі:</span>
+      <div role="group" aria-labelledby="filter-label">
+        <button class="filter-chip selected" onclick="filterType(this,'all')" aria-pressed="true">Барлық жұмыс</button>
+        <button class="filter-chip" onclick="filterType(this,'Толық күн')" aria-pressed="false">Толық күн</button>
+        <button class="filter-chip" onclick="filterType(this,'Жарты күн')" aria-pressed="false">Жарты күн</button>
+        <button class="filter-chip" onclick="filterType(this,'Қашықтан')" aria-pressed="false">Қашықтан</button>
+        <button class="filter-chip" onclick="filterType(this,'Келісімшарт')" aria-pressed="false">Келісімшарт</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <aside aria-label="Жұмыс сүзгілері">
+      <div class="sidebar">
+        <div class="sidebar-card">
+          <h3>Орналасқан жері</h3>
+          <select class="sidebar-select" aria-label="Қала бойынша сүзу" onchange="renderJobs()">
+            <option value="">Барлық қалалар</option>
+            <option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Қашықтан</option>
+          </select>
+        </div>
+        <div class="sidebar-card">
+          <h3>Тәжірибе</h3>
+          <select class="sidebar-select" aria-label="Тәжірибе деңгейі" onchange="renderJobs()">
+            <option value="">Кез келген деңгей</option>
+            <option>Кіші маман (0–2 жыл)</option><option>Орта маман (2–5 жыл)</option><option>Аға маман (5+ жыл)</option>
+          </select>
+        </div>
+        <div class="sidebar-card">
+          <h3>Қолжетімділік мүмкіндіктері</h3>
+          <div role="group">
+            <button class="access-tag" onclick="toggleAccessTag(this,'Қашықтан жұмыс')" aria-pressed="false">🏠 Қашықтан жұмыс</button>
+            <button class="access-tag" onclick="toggleAccessTag(this,'Икемді кесте')" aria-pressed="false">🕐 Икемді кесте</button>
+            <button class="access-tag" onclick="toggleAccessTag(this,'Инвалид арбасы')" aria-pressed="false">♿ Инвалид арбасы</button>
+            <button class="access-tag" onclick="toggleAccessTag(this,'Ымдау тілі')" aria-pressed="false">🤟 Ымдау тілі</button>
+            <button class="access-tag" onclick="toggleAccessTag(this,'Экран оқырманы')" aria-pressed="false">👁 Көру қабілеті нашар</button>
+            <button class="access-tag" onclick="toggleAccessTag(this,'Көмекші технология')" aria-pressed="false">💻 Көмекші технология</button>
+          </div>
+        </div>
+        <div class="sidebar-card" style="background:var(--yellow-50);border-color:var(--yellow-400);">
+          <h3 style="border-color:var(--blue-700);">Жұмыс беруші ме?</h3>
+          <p style="font-size:.875rem;color:var(--gray-700);margin-bottom:.75rem;">Инклюзивті вакансиялар жариялаңыз және білікті үміткерлерге жетіңіз.</p>
+          <button class="btn btn-primary btn-sm" onclick="openModal('register')" style="width:100%;">Жұмыс жариялау</button>
+        </div>
+      </div>
+    </aside>
+
+    <section aria-label="Жұмыс тізімдемесі" aria-live="polite">
+      <h2 id="jobs-count-label" style="font-family:var(--font-ui);font-size:1.1rem;font-weight:600;color:var(--gray-700);margin-bottom:1rem;">Барлық ашық вакансиялар</h2>
+      <div class="jobs-grid" id="jobs-grid" role="list"></div>
+    </section>
+  </div>
+
+  <section class="features" aria-labelledby="features-heading">
+    <div class="container">
+      <h2 class="section-heading" id="features-heading">Неліктен AbilityWork?</h2>
+      <p class="section-sub">Қолжетімділік — база болуы тиіс.</p>
+      <div class="features-grid">
+        <article class="feature-card"><div class="feature-icon">♿</div><h3>Қолжетімділікті бірінші орынға қойған вакансиялар</h3><p>Өтінім берер алдында қандай бейімдеулер қарастырылғаны анық көрсетіледі.</p></article>
+        <article class="feature-card"><div class="feature-icon">🛡️</div><h3>Тексерілген жұмыс берушілер</h3><p>Жұмыс берушілердің шынайы инклюзивті жалдау саясаты бар екені тексеріледі.</p></article>
+        <article class="feature-card"><div class="feature-icon">📋</div><h3>Құқықтар мен нұсқаулықтар</h3><p>Қазақстанның еңбек заңы бойынша өз құқықтарыңызды біліңіз.</p></article>
+        <article class="feature-card"><div class="feature-icon">🔊</div><h3>Көру қабілеті нашарларға</h3><p>Толық WCAG 2.1 AA сәйкестігі — платформа көмекші технологиялармен жұмыс істейді.</p></article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- БЕТ: ЖҰМЫС БЕРУШІЛЕРГЕ                                               -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-employers">
+  <section class="employer-hero">
+    <div class="employer-hero-inner">
+      <div class="hero-badge" style="margin-bottom:1.25rem;">🏢 Жұмыс берушілер порталы</div>
+      <h1>Инклюзивті команда <em>құрыңыз</em></h1>
+      <p>AbilityWork арқылы мүгедектігі бар білікті мамандарға жетіңіз. Инклюзивті жалдау — бизнестің бәсекелестік артықшылығы.</p>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+        <button class="btn btn-yellow btn-lg" onclick="requireAuth('employer', () => showPage('dashboard'))">Жұмыс жариялау</button>
+        <button class="btn btn-secondary" onclick="scrollToSection('how-it-works')">Қалай жұмыс істейді?</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-container">
+    <!-- Статистика -->
+    <div class="dashboard-grid" style="margin:2rem 0;">
+      <div class="stat-card"><div class="stat-icon">👥</div><div><div class="stat-label">Тіркелген үміткерлер</div><div class="stat-value">..+</div></div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div><div class="stat-label">Сәтті орналастырылды</div><div class="stat-value">..+</div></div></div>
+      <div class="stat-card"><div class="stat-icon">🏢</div><div><div class="stat-label">Серіктес жұмыс берушілер</div><div class="stat-value">..</div></div></div>
+      <div class="stat-card"><div class="stat-icon">⭐</div><div><div class="stat-label">Орташа рейтинг</div><div class="stat-value">..</div></div></div>
+    </div>
+
+    <!-- Қалай жұмыс істейді -->
+    <div id="how-it-works" style="margin-bottom:3rem;">
+      <h2 class="section-heading" style="text-align:left;margin-bottom:.5rem;">Қалай жұмыс істейді?</h2>
+      <p style="color:var(--gray-600);margin-bottom:1.5rem;">Төрт қадамда инклюзивті жалдауды бастаңыз</p>
+      <div class="step-cards">
+        <div class="step-card"><div class="step-number">1</div><h3>Тіркелу</h3><p>Жұмыс беруші тіркелгісін жасаңыз. Верификация 24 сағат ішінде аяқталады.</p></div>
+        <div class="step-card"><div class="step-number">2</div><h3>Вакансия жариялау</h3><p>Қолжетімділік мүмкіндіктерін толығымен сипаттаңыз: қашықтан жұмыс, икемді кесте, т.б.</p></div>
+        <div class="step-card"><div class="step-number">3</div><h3>Өтінімдерді қарау</h3><p>Сізге сәйкес үміткерлердің өтінімдерін кабинетте басқарыңыз.</p></div>
+        <div class="step-card"><div class="step-number">4</div><h3>Жалдау</h3><p>Сұхбат өткізіңіз және командаңызға мықты маман қосыңыз.</p></div>
+      </div>
+    </div>
+
+    <!-- Неліктен инклюзивті жалдау? -->
+    <div class="section-card" style="background:var(--blue-50);border-color:var(--blue-100);">
+      <h2 style="font-family:var(--font-ui);font-size:1.3rem;font-weight:700;color:var(--blue-900);margin-bottom:1.25rem;">Неліктен инклюзивті жалдау тиімді?</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+        <div style="padding:1rem;background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--blue-100);">
+          <div style="font-size:1.5rem;margin-bottom:.5rem;">💡</div>
+          <h4 style="font-family:var(--font-ui);font-weight:700;color:var(--blue-900);margin-bottom:.3rem;">Инновация</h4>
+          <p style="font-size:.875rem;color:var(--gray-600);">Әртүрлі командалар 35%-ға жоғары инновациялық нәтижелер береді.</p>
+        </div>
+        <div style="padding:1rem;background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--blue-100);">
+          <div style="font-size:1.5rem;margin-bottom:.5rem;">📈</div>
+          <h4 style="font-family:var(--font-ui);font-weight:700;color:var(--blue-900);margin-bottom:.3rem;">Өнімділік</h4>
+          <p style="font-size:.875rem;color:var(--gray-600);">Инклюзивті компаниялар орташадан 2.3 есе жоғары табыс табады.</p>
+        </div>
+        <div style="padding:1rem;background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--blue-100);">
+          <div style="font-size:1.5rem;margin-bottom:.5rem;">🤝</div>
+          <h4 style="font-family:var(--font-ui);font-weight:700;color:var(--blue-900);margin-bottom:.3rem;">Адалдық</h4>
+          <p style="font-size:.875rem;color:var(--gray-600);">Инклюзивті ортадағы қызметкерлер 87%-ға ұзағырақ қызмет етеді.</p>
+        </div>
+        <div style="padding:1rem;background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--blue-100);">
+          <div style="font-size:1.5rem;margin-bottom:.5rem;">⚖️</div>
+          <h4 style="font-family:var(--font-ui);font-weight:700;color:var(--blue-900);margin-bottom:.3rem;">Заңдық сәйкестік</h4>
+          <p style="font-size:.875rem;color:var(--gray-600);">Қазақстанның мүгедектер туралы заңын сақтайтын жұмыс беруші болыңыз.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Тіркелу шақыруы -->
+    <div style="text-align:center;padding:3rem 1rem;background:var(--blue-900);border-radius:var(--radius-xl);margin:2rem 0;">
+      <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--white);margin-bottom:.75rem;">Бастауға дайынсыз ба?</h2>
+      <p style="color:var(--blue-100);margin-bottom:1.5rem;max-width:480px;margin-left:auto;margin-right:auto;">Қазір тіркеліп, алғашқы инклюзивті вакансияңызды жариялаңыз. Тіркелу тегін!</p>
+      <button class="btn btn-yellow btn-lg" onclick="openModal('register')">Тегін тіркелу</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- БЕТ: РЕСУРСТАР                                                        -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-resources">
+  <div style="background:var(--blue-900);padding:3rem 0 2.5rem;">
+    <div class="container">
+      <div class="hero-badge" style="margin-bottom:1rem;">📚 Білім орталығы</div>
+      <h1 style="font-family:var(--font-ui);font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;color:var(--white);margin-bottom:.75rem;">Ресурстар кітапханасы</h1>
+      <p style="color:var(--blue-100);max-width:560px;">Еңбек құқықтары, CV кеңестері, сұхбатқа дайындық және қолжетімді технологиялар туралы нұсқаулықтар.</p>
+    </div>
+  </div>
+
+  <div class="page-container">
+    <!-- Жылдам нұсқаулықтар -->
+    <div style="margin:2rem 0;">
+      <h2 style="font-family:var(--font-ui);font-size:1.25rem;font-weight:700;color:var(--blue-900);margin-bottom:1.25rem;">Жылдам нұсқаулықтар</h2>
+      <div class="resources-grid">
+        <div class="resource-card">
+          <div class="resource-icon" style="background:var(--blue-50);">📄</div>
+          <h3>CV жазу нұсқаулығы</h3>
+          <p>Мүгедектігіңізді қалай және қашан ашу керектігі туралы кеңестер, мықты CV жасау үлгілері.</p>
+          <div><span class="resource-tag">CV</span><span class="resource-tag">Іздеу стратегиясы</span></div>
+          <button class="btn btn-secondary btn-sm" style="margin-top:1rem;" onclick="showToast('Нұсқаулық жуырда қосылады!')">Оқу →</button>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon" style="background:var(--yellow-50);">🎤</div>
+          <h3>Сұхбатқа дайындық</h3>
+          <p>Сұхбат кезінде бейімдеу сұрауларын қалай баяндау керектігі, жиі қойылатын сұрақтар.</p>
+          <div><span class="resource-tag">Сұхбат</span><span class="resource-tag">Бейімдеулер</span></div>
+          <button class="btn btn-secondary btn-sm" style="margin-top:1rem;" onclick="showToast('Нұсқаулық жуырда қосылады!')">Оқу →</button>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon" style="background:var(--green-50);">💻</div>
+          <h3>Көмекші технологиялар</h3>
+          <p>Көру қабілеті нашарларға, дауыстық басқару, балама пернетақталар — тегін және ақылы нұсқалар.</p>
+          <div><span class="resource-tag">Технология</span><span class="resource-tag">WCAG</span></div>
+          <button class="btn btn-secondary btn-sm" style="margin-top:1rem;" onclick="showToast('Нұсқаулық жуырда қосылады!')">Оқу →</button>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon" style="background:var(--red-50);">🧠</div>
+          <h3>Психологиялық қолдау</h3>
+          <p>Жұмыс іздеу барысындағы эмоциялық денсаулықты сақтауға арналған кеңестер мен ресурстар.</p>
+          <div><span class="resource-tag">Денсаулық</span><span class="resource-tag">Психология</span></div>
+          <button class="btn btn-secondary btn-sm" style="margin-top:1rem;" onclick="showToast('Нұсқаулық жуырда қосылады!')">Оқу →</button>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon" style="background:var(--blue-50);">🤝</div>
+          <h3>Жеңілдіктер мен субсидиялар</h3>
+          <p>Мүгедектігі бар адамдарға арналған мемлекеттік жеңілдіктер, субсидиялар мен бағдарламалар тізімі.</p>
+          <div><span class="resource-tag">Мемлекеттік бағдарламалар</span><span class="resource-tag">Жеңілдіктер</span></div>
+          <button class="btn btn-secondary btn-sm" style="margin-top:1rem;" onclick="showToast('Нұсқаулық жуырда қосылады!')">Оқу →</button>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon" style="background:var(--yellow-50);">🎓</div>
+          <h3>Онлайн оқыту платформалары</h3>
+          <p>Мүгедектігі бар адамдарға арналған қолжетімді онлайн курстар мен сертификаттық бағдарламалар.</p>
+          <div><span class="resource-tag">Оқыту</span><span class="resource-tag">Дағдылар</span></div>
+          <button class="btn btn-secondary btn-sm" style="margin-top:1rem;" onclick="showToast('Нұсқаулық жуырда қосылады!')">Оқу →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Қазақстан заңнамасы -->
+    <div class="section-card">
+      <div class="section-card-header">
+        <h3>⚖️ Қазақстандағы мүгедектік заңнамасы</h3>
+      </div>
+      <div class="law-item">
+        <div class="law-badge">Еңбек кодексі, 26-бап</div>
+        <h4>Жұмысқа қабылдаудағы теңдік</h4>
+        <p>Жұмыс берушіге мүгедектік негізінде жұмысқа қабылдаудан бас тартуға тыйым салынады, егер адам лауазымдық міндеттерін орындай алатын болса.</p>
+      </div>
+      <div class="law-item">
+        <div class="law-badge">Мүгедектер туралы Заң, 18-бап</div>
+        <h4>Квота жүйесі</h4>
+        <p>50-ден астам қызметкері бар ұйымдар штат санының 2–4%-ын мүгедектігі бар адамдарға арнауға міндетті.</p>
+      </div>
+      <div class="law-item">
+        <div class="law-badge">Еңбек кодексі, 107-бап</div>
+        <h4>Жұмыс жағдайларын бейімдеу</h4>
+        <p>Жұмыс беруші мүгедектігі бар қызметкерге қажетті жұмыс жағдайларын жасауға міндетті: жабдық, кесте, орта.</p>
+      </div>
+      <div class="law-item">
+        <div class="law-badge">ӘЖК, 73-бап</div>
+        <h4>Демалыс және еңбекақы жеңілдіктері</h4>
+        <p>I және II топ мүгедектері 30 күнтізбелік күн негізгі демалысқа, сондай-ақ еңбекақы жеңілдіктеріне құқылы.</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="showToast('Толық заңдық нұсқаулық жуырда қосылады!')">Толық заңдық нұсқаулықты оқу →</button>
+    </div>
+
+    <!-- Пайдалы ұйымдар -->
+    <div class="section-card">
+      <div class="section-card-header"><h3>🌐 Пайдалы ұйымдар мен байланыстар</h3></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;">
+        <div style="padding:1rem;border:1px solid var(--gray-200);border-radius:var(--radius-md);">
+          <h4 style="font-family:var(--font-ui);font-weight:700;color:var(--blue-800);margin-bottom:.25rem;">Еңбек және халықты әлеуметтік қорғау министрлігі</h4>
+          <p style="font-size:.85rem;color:var(--gray-600);">Мүгедектер үшін жұмыспен қамту бағдарламалары мен субсидиялар.</p>
+        </div>
+        <div style="padding:1rem;border:1px solid var(--gray-200);border-radius:var(--radius-md);">
+          <h4 style="font-family:var(--font-ui);font-weight:700;color:var(--blue-800);margin-bottom:.25rem;">«Бәріне арналған қала» қоғамдық қоры</h4>
+          <p style="font-size:.85rem;color:var(--gray-600);">Инклюзивті ортаны дамыту және насихаттау бойынша ұйым.</p>
+        </div>
+        <div style="padding:1rem;border:1px solid var(--gray-200);border-radius:var(--radius-md);">
+          <h4 style="font-family:var(--font-ui);font-weight:700;color:var(--blue-800);margin-bottom:.25rem;">«Арна» реабилитация орталығы</h4>
+          <p style="font-size:.85rem;color:var(--gray-600);">Мүгедектігі бар адамдарды кәсіби оқыту мен реабилитация.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- БЕТ: БІЗ ТУРАЛЫ                                                       -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div style="background:var(--blue-900);padding:3rem 0 2.5rem;">
+    <div class="container">
+      <div class="hero-badge" style="margin-bottom:1rem;">🎓 Академиялық зерттеу жобасы</div>
+      <h1 style="font-family:var(--font-ui);font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;color:var(--white);margin-bottom:.75rem;">AbilityWork туралы</h1>
+      <p style="color:var(--blue-100);max-width:620px;">Компьютерлік ғылымдар мамандығы бойынша зерттеу жобасы — Қазақстандағы мүгедектігі бар адамдардың жұмыспен қамтылуын жақсарту.</p>
+    </div>
+  </div>
+
+  <div class="page-container">
+    
+
+    <!-- Статистика -->
+    <div style="margin:2rem 0;">
+      <h2 style="font-family:var(--font-ui);font-size:1.25rem;font-weight:700;color:var(--blue-900);margin-bottom:1rem;">Қазақстандағы мүгедектік және жұмыспен қамту</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;">
+        <div class="research-stat"><div class="big-num">...К+</div><p>Қазақстандағы мүгедектігі бар адамдар саны</p></div>
+        <div class="research-stat"><div class="big-num">..%</div><p>Олардың жұмыспен қамтылу деңгейі</p></div>
+        <div class="research-stat"><div class="big-num">..%</div><p>Компаниялардағы инклюзивті жалдау квотасы</p></div>
+        <div class="research-stat"><div class="big-num">..%</div><p>Ынтасы болса да жұмыс таппайтын үміткерлер</p></div>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <!-- Жоба туралы -->
+      <div>
+        <div class="section-card">
+          <h3 style="font-family:var(--font-ui);font-size:1.1rem;font-weight:700;color:var(--blue-900);margin-bottom:1rem;border-bottom:2px solid var(--yellow-400);padding-bottom:.5rem;">📌 Жоба туралы</h3>
+          <p style="font-size:.95rem;color:var(--gray-700);margin-bottom:.75rem;">AbilityWork — мүгедектігі бар адамдардың жұмысқа орналасуындағы кедергілерді зерттейтін және шешім ұсынатын компьютерлік ғылымдар бойынша академиялық жоба.</p>
+          <p style="font-size:.95rem;color:var(--gray-700);margin-bottom:.75rem;">Платформа WCAG 2.1 AA стандартына толық сай: Көру қабілеті нашарларға арналған, пернетақта навигациясы, түс контрасты (7.5:1) — барлығы ескерілген.</p>
+          <p style="font-size:.95rem;color:var(--gray-700);">Мақсат — тек жұмыс тізімдемесі емес, жүйелі мәселеге зерттеу негізіндегі шешім.</p>
+        </div>
+
+        <!-- Зерттеу барысы -->
+        <div class="section-card" style="margin-top:1.5rem;">
+          <h3 style="font-family:var(--font-ui);font-size:1.1rem;font-weight:700;color:var(--blue-900);margin-bottom:1rem;border-bottom:2px solid var(--yellow-400);padding-bottom:.5rem;">📅 Жоба кезеңдері</h3>
+          <div class="timeline">
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">1-кезең ·</div><h4>Мәселені анықтау</h4><p style="font-size:.875rem;color:var(--gray-600);">Қазақстандағы жұмыспен қамту мәселелерін талдау, сауалнамалар жүргізу.</p></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2-кезең ·</div><h4>UX зерттеу</h4><p style="font-size:.875rem;color:var(--gray-600);">Мүгедектігі бар пайдаланушылармен сұхбаттар, қолжетімділік аудиті.</p></div>
+            <div class="timeline-item"><div class="timeline-dot" style="background:var(--yellow-400);border-color:var(--yellow-400);"></div><div class="timeline-date">3-кезең · ағымдағы</div><h4>Платформа әзірлеу ✦</h4><p style="font-size:.875rem;color:var(--gray-600);">AbilityWork веб-платформасын жасау, WCAG 2.1 AA стандартын енгізу.</p></div>
+            <div class="timeline-item"><div class="timeline-dot" style="background:var(--gray-300);border-color:var(--gray-300);"></div><div class="timeline-date">4-кезең ·</div><h4>Тестілеу және баяндама</h4><p style="font-size:.875rem;color:var(--gray-600);">Пайдаланушылармен тестілеу, нәтижелерді жинақтау, академиялық баяндама.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Команда -->
+      <div>
+        <div class="section-card">
+          <h3 style="font-family:var(--font-ui);font-size:1.1rem;font-weight:700;color:var(--blue-900);margin-bottom:1rem;border-bottom:2px solid var(--yellow-400);padding-bottom:.5rem;">👥 Жоба командасы</h3>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+            <div class="team-card"><div class="team-avatar">АС</div><div><div class="team-name">Асылжан</div><div class="team-role">Жоба жетекшісі · Frontend-әзірлеуші</div></div></div>
+            <div class="team-card"><div class="team-avatar" style="background:var(--blue-600);">НУ</div><div><div class="team-name">Нурсат</div><div class="team-role">Backend-әзірлеуші · Дерекқор</div></div></div>
+            <div class="team-card"><div class="team-avatar" style="background:var(--green-600);">ЕР</div><div><div class="team-name">Ерсұлтан</div><div class="team-role">UX Зерттеуші · Дизайнер</div></div></div>
+            <div class="team-card"><div class="team-avatar" style="background:var(--yellow-500);color:var(--blue-900);">МА</div><div><div class="team-name">Мағжан</div><div class="team-role">Зерттеу · Мазмұн</div></div></div>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- БЕТ: БАСҚАРУ ТАҚТАСЫ                                                  -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="page-container">
+    <div class="page-header">
+      <h1 id="dashboard-greeting">Басқару тақтасы</h1>
+      <p id="dashboard-sub">Профиліңіз бен белсенділігіңізді басқарыңыз</p>
+    </div>
+    <div class="dashboard-grid" id="dashboard-stats"></div>
+    <div id="dashboard-content"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- БЕТ: ПРОФИЛЬ                                                           -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-profile">
+  <div class="page-container">
+    <div id="profile-content"></div>
+  </div>
+</div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer" aria-label="Сайт төменгі колонтитулы">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>AbilityWork</h4>
+        <p style="font-size:.875rem;margin-bottom:.75rem;">Қазақстандағы мүгедектігі бар адамдарға арналған инклюзивті жұмыс платформасы.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Жұмыс іздеушілер</h4>
+        <a href="#" onclick="showPage('home');return false;">Жұмыс орындарын шолу</a>
+        <a href="#" onclick="showPage('resources');return false;">Ресурстар</a>
+        <a href="#" onclick="openModal('register');return false;">Тіркелгі жасау</a>
+      </div>
+      <div class="footer-col">
+        <h4>Жұмыс берушілер</h4>
+        <a href="#" onclick="showPage('employers');return false;">Жұмыс жариялау</a>
+        <a href="#" onclick="showPage('employers');return false;">Инклюзивті жалдау нұсқаулығы</a>
+      </div>
+      <div class="footer-col">
+        <h4>Компания</h4>
+        <a href="#" onclick="showPage('about');return false;">Біз туралы</a>
+        <a href="#" onclick="showPage('about');return false;">Зерттеу</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-note">© 2025 AbilityWork — Компьютерлік ғылымдар зерттеу жобасы, Қазақстан</span>
+      <span class="footer-note">WCAG 2.1 AA стандартына сай</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- МОДАЛЬДАР                                                              -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+
+<!-- Аутентификация -->
+<div class="modal-backdrop" id="modal-auth" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" onclick="handleBackdropClick(event,'modal-auth')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="auth-modal-title">AbilityWork-қа қош келдіңіз</h2>
+      <button class="modal-close" onclick="closeModal('modal-auth')" aria-label="Жабу">✕</button>
+    </div>
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" id="tab-login" role="tab" aria-selected="true" onclick="switchAuthTab('login')">Кіру</button>
+      <button class="tab-btn" id="tab-register" role="tab" aria-selected="false" onclick="switchAuthTab('register')">Тіркелу</button>
+    </div>
+    <div id="form-login">
+      <div class="form-group"><label class="form-label" for="login-email">Электрондық пошта</label><input class="form-input" type="email" id="login-email" autocomplete="email" placeholder="siz@example.com" /></div>
+      <div class="form-group"><label class="form-label" for="login-password">Құпия сөз</label><input class="form-input" type="password" id="login-password" placeholder="••••••••" /></div>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doLogin()">Жүйеге кіру</button>
+      <p style="text-align:center;margin-top:1rem;font-size:.875rem;color:var(--gray-600);">Тест: <code>employee@test.com</code> / <code>pass123</code></p>
+    </div>
+    <div id="form-register" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Мен…</label>
+        <div class="role-selector" role="radiogroup">
+          <div class="role-option selected" id="role-employee" onclick="selectRole('employee')" role="radio" aria-checked="true" tabindex="0"><span>👤</span><strong>Жұмыс іздеуші</strong></div>
+          <div class="role-option" id="role-employer" onclick="selectRole('employer')" role="radio" aria-checked="false" tabindex="0"><span>🏢</span><strong>Жұмыс беруші</strong></div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label" for="reg-name">Толық аты-жөні / Компания атауы</label><input class="form-input" type="text" id="reg-name" placeholder="Асель Нұрова" /></div>
+      <div class="form-group" id="reg-company-group" style="display:none;"><label class="form-label" for="reg-company">Компания атауы</label><input class="form-input" type="text" id="reg-company" placeholder="TechCorp Kazakhstan" /></div>
+      <div class="form-group"><label class="form-label" for="reg-email">Электрондық пошта</label><input class="form-input" type="email" id="reg-email" placeholder="siz@example.com" /></div>
+      <div class="form-group"><label class="form-label" for="reg-password">Құпия сөз</label><input class="form-input" type="password" id="reg-password" placeholder="Кемінде 6 таңба" /></div>
+      <div class="form-group" id="disability-group">
+        <label class="form-label" for="reg-disability">Мүгедектік / Қолжетімділік қажеттіліктері <span style="font-weight:400;color:var(--gray-500);">(міндетті емес)</span></label>
+        <input class="form-input" type="text" id="reg-disability" placeholder="мыс. Көру қабілетінің бұзылуы…" />
+        <p class="form-hint">Жалпыға ешқашан бөлісілмейді.</p>
+      </div>
+      <p id="reg-error" class="form-error" role="alert"></p>
+      <button class="btn btn-yellow" style="width:100%;justify-content:center;" onclick="doRegister()">Тіркелгі жасау</button>
+    </div>
+  </div>
+</div>
+
+<!-- Жұмыс орны толық ақпараты -->
+<div class="modal-backdrop" id="modal-job" role="dialog" aria-modal="true" aria-labelledby="job-modal-title" onclick="handleBackdropClick(event,'modal-job')">
+  <div class="modal job-detail-modal">
+    <div class="jd-header">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div><p class="jd-company" id="jd-company"></p><h2 class="jd-title" id="job-modal-title"></h2><p class="jd-salary" id="jd-salary"></p></div>
+        <button class="modal-close" onclick="closeModal('modal-job')" aria-label="Жабу" style="background:rgba(255,255,255,.15);color:#fff;">✕</button>
+      </div>
+    </div>
+    <div class="jd-section"><h4>Мәліметтер</h4><p id="jd-meta"></p></div>
+    <div class="jd-section"><h4>Лауазым туралы</h4><p id="jd-desc"></p></div>
+    <div class="jd-section"><h4>Қолжетімділік бейімдеулері</h4><div id="jd-access"></div></div>
+    <div class="jd-section"><h4>Дағдылар мен тегтер</h4><div id="jd-tags"></div></div>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem;">
+      <button class="btn btn-primary btn-lg" onclick="applyJob()" id="apply-btn">Өтінім беру</button>
+      <button class="btn btn-secondary" onclick="closeModal('modal-job')">Жабу</button>
+    </div>
+  </div>
+</div>
+
+<!-- Жұмыс жариялау / өңдеу -->
+<div class="modal-backdrop" id="modal-post-job" role="dialog" aria-modal="true" aria-labelledby="post-job-title" onclick="handleBackdropClick(event,'modal-post-job')">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="post-job-title">Жұмыс жариялау</h2>
+      <button class="modal-close" onclick="closeModal('modal-post-job')" aria-label="Жабу">✕</button>
+    </div>
+    <input type="hidden" id="edit-job-id" value="" />
+    <div class="form-group"><label class="form-label" for="pj-title">Лауазым атауы *</label><input class="form-input" id="pj-title" placeholder="мыс. Frontend-әзірлеуші" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div class="form-group"><label class="form-label" for="pj-type">Жұмыс түрі *</label>
+        <select class="form-select" id="pj-type">
+          <option>Толық күн</option><option>Жарты күн</option><option>Қашықтан</option><option>Келісімшарт</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label" for="pj-location">Орналасқан жері *</label><input class="form-input" id="pj-location" placeholder="Алматы / Қашықтан" /></div>
+    </div>
+    <div class="form-group"><label class="form-label" for="pj-salary">Жалақы (₸) *</label><input class="form-input" id="pj-salary" placeholder="мыс. 300 000 – 500 000 ₸" /></div>
+    <div class="form-group"><label class="form-label" for="pj-desc">Лауазым сипаттамасы *</label><textarea class="form-textarea" id="pj-desc" placeholder="Жұмыс міндеттері, талаптар және артықшылықтар…"></textarea></div>
+    <div class="form-group"><label class="form-label" for="pj-tags">Қажетті дағдылар (үтірмен бөліңіз)</label><input class="form-input" id="pj-tags" placeholder="мыс. JavaScript, React, CSS" /></div>
+    <div class="form-group">
+      <label class="form-label">Қолжетімділік мүмкіндіктері</label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" id="acc-remote" value="Қашықтан жұмыс" /> Қашықтан жұмыс</label>
+        <label class="checkbox-item"><input type="checkbox" id="acc-flex" value="Икемді кесте" /> Икемді кесте</label>
+        <label class="checkbox-item"><input type="checkbox" id="acc-wheel" value="Инвалид арбасына арналған кеңсе" /> Инвалид арбасына арналған кеңсе</label>
+        <label class="checkbox-item"><input type="checkbox" id="acc-sign" value="Ымдау тілі қолдауы" /> Ымдау тілі қолдауы</label>
+        <label class="checkbox-item"><input type="checkbox" id="acc-screen" value="Экран оқырманымен үйлесімді құралдар" /> Көру қабілеті нашар адамдарға үйлесімді құралдар</label>
+        <label class="checkbox-item"><input type="checkbox" id="acc-tech" value="Көмекші технология қамтамасыз етіледі" /> Көмекші технология қамтамасыз етіледі</label>
+        <label class="checkbox-item"><input type="checkbox" id="acc-noise" value="Азайтылған шу жұмыс кеңістігі" /> Азайтылған шу жұмыс кеңістігі</label>
+      </div>
+    </div>
+    <p id="pj-error" class="form-error" role="alert"></p>
+    <div style="display:flex;gap:.75rem;">
+      <button class="btn btn-yellow" style="flex:1;justify-content:center;" onclick="saveJob()">Жариялау</button>
+      <button class="btn btn-secondary" onclick="closeModal('modal-post-job')">Бас тарту</button>
+    </div>
+  </div>
+</div>
+
+<!-- Профиль өңдеу -->
+<div class="modal-backdrop" id="modal-edit-profile" role="dialog" aria-modal="true" aria-labelledby="edit-profile-title" onclick="handleBackdropClick(event,'modal-edit-profile')">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="edit-profile-title">Профильді өңдеу</h2>
+      <button class="modal-close" onclick="closeModal('modal-edit-profile')" aria-label="Жабу">✕</button>
+    </div>
+    <div id="edit-profile-form"></div>
+    <div style="display:flex;gap:.75rem;margin-top:1rem;">
+      <button class="btn btn-yellow" style="flex:1;justify-content:center;" onclick="saveProfile()">Сақтау</button>
+      <button class="btn btn-secondary" onclick="closeModal('modal-edit-profile')">Бас тарту</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT                                                             -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<script>
+// ── Глобальды күй ──────────────────────────────────────────────────────────
+let currentUser = null;
+let selectedRole = 'employee';
+let activeTypeFilter = 'all';
+let activeAccessTags = [];
+let selectedJob = null;
+
+// ── Деректер ───────────────────────────────────────────────────────────────
+const MOCK_USERS = [
+  { id: 1, name: 'Асылжан', email: 'employee@test.com', password: 'pass123', role: 'employee',
+    phone: '+7 (777) 123-45-67', city: 'Алматы', disability: 'Көру қабілетінің бұзылуы',
+    skills: ['JavaScript', 'React', 'CSS', 'HTML'], bio: 'Веб-дизайн мен қолжетімділік саласында 3 жыл тәжірибесі бар Frontend-әзірлеуші.',
+    appliedJobs: [], savedJobs: [] },
+  { id: 2, name: 'Нурсат', email: 'employer@test.com', password: 'pass123', role: 'employer',
+    phone: '+7 (727) 200-10-20', city: 'Алматы', company: 'TechCorp Kazakhstan',
+    industry: 'Бағдарламалық қамтамасыз ету', website: 'techcorp.kz',
+    bio: 'Цифрлық инклюзивті өнімдер жасайтын инновациялық IT-компания.', postedJobs: [1, 2] },
+];
+
+let jobs = [
+  { id: 1, employerId: 2, title: 'Frontend-әзірлеуші', company: 'TechCorp Kazakhstan', location: 'Алматы (Қашықтан жұмысқа мүмкіндік бар)', city: 'Алматы', experience: 'Орта маман (2–5 жыл)', type: 'Толық күн', salary: '300 000 – 500 000 ₸', accessibility: ['Қашықтан жұмыс', 'Икемді кесте', 'Экран оқырманымен үйлесімді құралдар'], description: 'Командамызға инклюзивті ойлайтын Frontend-әзірлеуші іздейміз. Толық қашықтан жұмыс мүмкіндігі бар. Барлық құралдар экран оқырманымен үйлесімді.', tags: ['JavaScript', 'React', 'CSS'], active: true, postedAt: new Date().toISOString() },
+  { id: 2, employerId: 2, title: 'Деректер аналитигі', company: 'TechCorp Kazakhstan', location: 'Астана (Аралас режим)', city: 'Астана', experience: 'Кіші маман (0–2 жыл)', type: 'Жарты күн', salary: '200 000 – 350 000 ₸', accessibility: ['Инвалид арбасына арналған кеңсе', 'Икемді кесте', 'Ымдау тілі қолдауы'], description: 'Деректер жинақтарын талдау және есептер жасау. Сұрауға байланысты көмекші технологиялар қамтамасыз етіледі.', tags: ['Python', 'SQL', 'Excel'], active: true, postedAt: new Date().toISOString() },
+  { id: 3, employerId: 2, title: 'UX Зерттеушісі', company: 'DesignHub Алматы', location: 'Қашықтан', city: 'Қашықтан', experience: 'Орта маман (2–5 жыл)', type: 'Қашықтан', salary: '250 000 – 400 000 ₸', accessibility: ['Толық қашықтан', 'Икемді кесте', 'Көмекші технология қамтамасыз етіледі'], description: 'Пайдаланушыларымызды жақсы түсінуге көмектесіңіз. Мүгедектікті өз басынан кешірген зерттеушілерге ерекше қош келеміз.', tags: ['Пайдаланушы зерттеуі', 'Figma', 'Қолжетімділік'], active: true, postedAt: new Date().toISOString() },
+  { id: 4, employerId: 2, title: 'Тұтынушыларды қолдау маманы', company: 'FinTech KZ', location: 'Алматы', city: 'Алматы', experience: 'Кіші маман (0–2 жыл)', type: 'Толық күн', salary: '180 000 – 260 000 ₸', accessibility: ['Инвалид арбасына арналған кеңсе', 'Ымдау тілі қолдауы', 'Азайтылған шу жұмыс кеңістігі'], description: 'Тұтынушыларды чат және электрондық пошта арқылы қолдаңыз. Тыныш, қолжетімді кеңсе ортасы.', tags: ['Байланыс', 'CRM', 'Қазақша', 'Орысша'], active: true, postedAt: new Date().toISOString() },
+];
+let nextJobId = 5;
+
+// ── Беттер ─────────────────────────────────────────────────────────────────
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const page = document.getElementById('page-' + pageId);
+  if (page) page.classList.add('active');
+  const navLink = document.getElementById('nav-' + pageId);
+  if (navLink) navLink.classList.add('active');
+  announce(pageId + ' бетіне өтілді');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (pageId === 'dashboard') renderDashboard();
+  if (pageId === 'profile') renderProfile();
+}
+
+function requireAuth(role, callback) {
+  if (!currentUser) { openModal('login'); return; }
+  if (role && currentUser.role !== role) { showToast('Бұл мүмкіндік ' + (role === 'employer' ? 'жұмыс берушілерге' : 'жұмыс іздеушілерге') + ' арналған.', 'error'); return; }
+  callback();
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── Модальдар ──────────────────────────────────────────────────────────────
+function openModal(which) {
+  if (which === 'login') switchAuthTab('login');
+  if (which === 'register') switchAuthTab('register');
+  const modal = document.getElementById('modal-auth');
+  modal.classList.add('open');
+  setTimeout(() => modal.querySelector('input')?.focus(), 100);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function handleBackdropClick(e, id) { if (e.target === e.currentTarget) closeModal(id); }
+
+function switchAuthTab(tab) {
+  document.getElementById('form-login').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('form-register').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  document.getElementById('tab-login').setAttribute('aria-selected', tab === 'login');
+  document.getElementById('tab-register').setAttribute('aria-selected', tab === 'register');
+}
+
+// ── Аутентификация ─────────────────────────────────────────────────────────
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errEl = document.getElementById('login-error');
+  errEl.style.display = 'none';
+  const user = MOCK_USERS.find(u => u.email === email && u.password === password);
+  if (!user) { errEl.textContent = 'Электрондық пошта немесе құпия сөз қате.'; errEl.style.display = 'block'; return; }
+  setCurrentUser(JSON.parse(JSON.stringify(user)));
+  closeModal('modal-auth');
+  showToast('Қайта оралуыңызбен, ' + user.name + '!', 'success');
+}
+
+function doRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const disability = document.getElementById('reg-disability').value.trim();
+  const company = document.getElementById('reg-company').value.trim();
+  const errEl = document.getElementById('reg-error');
+  errEl.style.display = 'none';
+  if (!name || !email || !password) { errEl.textContent = 'Барлық міндетті өрістерді толтырыңыз.'; errEl.style.display = 'block'; return; }
+  if (password.length < 6) { errEl.textContent = 'Құпия сөз кемінде 6 таңбадан тұруы керек.'; errEl.style.display = 'block'; return; }
+  const newUser = { id: Date.now(), name, email, password, role: selectedRole,
+    phone: '', city: '', bio: '', skills: [], disability, appliedJobs: [], savedJobs: [],
+    company: selectedRole === 'employer' ? (company || name) : undefined,
+    postedJobs: selectedRole === 'employer' ? [] : undefined };
+  MOCK_USERS.push(newUser);
+  setCurrentUser(JSON.parse(JSON.stringify(newUser)));
+  closeModal('modal-auth');
+  showToast('Тіркелгі жасалды! Қош келдіңіз, ' + name + '!', 'success');
+}
+
+function setCurrentUser(user) {
+  currentUser = user;
+  document.getElementById('auth-buttons').style.display = 'none';
+  document.getElementById('user-menu-area').style.display = 'block';
+  const btn = document.getElementById('user-avatar-btn');
+  btn.textContent = user.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  document.getElementById('nav-dashboard').style.display = 'block';
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('auth-buttons').style.display = 'flex';
+  document.getElementById('user-menu-area').style.display = 'none';
+  document.getElementById('nav-dashboard').style.display = 'none';
+  document.getElementById('user-dropdown').classList.remove('open');
+  showPage('home');
+  showToast('Жүйеден шықтыңыз.');
+}
+
+function selectRole(role) {
+  selectedRole = role;
+  ['employee', 'employer'].forEach(r => {
+    document.getElementById('role-' + r).classList.toggle('selected', r === role);
+    document.getElementById('role-' + r).setAttribute('aria-checked', r === role);
+  });
+  document.getElementById('disability-group').style.display = role === 'employee' ? 'block' : 'none';
+  document.getElementById('reg-company-group').style.display = role === 'employer' ? 'block' : 'none';
+}
+
+function toggleUserMenu(forceClose) {
+  const dd = document.getElementById('user-dropdown');
+  const isOpen = dd.classList.contains('open') || forceClose;
+  dd.classList.toggle('open', !isOpen);
+}
+document.addEventListener('click', e => {
+  const menu = document.querySelector('.user-menu');
+  if (menu && !menu.contains(e.target)) document.getElementById('user-dropdown').classList.remove('open');
+});
+
+// ── Жұмыс орындарын көрсету ────────────────────────────────────────────────
+function renderJobs() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const citySelect = document.querySelector('select[aria-label="Қала бойынша сүзу"]');
+  const expSelect = document.querySelector('select[aria-label="Тәжірибе деңгейі"]');
+  const selectedCity = citySelect ? citySelect.value : '';
+  const selectedExp = expSelect ? expSelect.value : '';
+  let filtered = jobs.filter(j => {
+    if (!j.active) return false;
+    const matchQ = !q || j.title.toLowerCase().includes(q) || j.tags.some(t => t.toLowerCase().includes(q));
+    const matchType = activeTypeFilter === 'all' || j.type === activeTypeFilter;
+    const matchAccess = activeAccessTags.length === 0 || activeAccessTags.every(tag =>
+      j.accessibility.some(a => a.toLowerCase().includes(tag.toLowerCase())));
+    const matchCity = !selectedCity || (j.city && j.city === selectedCity);
+    const matchExp = !selectedExp || (j.experience && j.experience === selectedExp);
+    return matchQ && matchType && matchAccess && matchCity && matchExp;
+  });
+
+  const grid = document.getElementById('jobs-grid');
+  const label = document.getElementById('jobs-count-label');
+  label.textContent = filtered.length + ' вакансия табылды';
+  if (!filtered.length) {
+    grid.innerHTML = '<p style="color:var(--gray-500);padding:2rem 0;">Сүзгілеріңізге сәйкес жұмыс орны табылмады.</p>';
+    announce('Жұмыс табылмады'); return;
+  }
+
+  const appliedIds = currentUser?.appliedJobs || [];
+  grid.innerHTML = filtered.map(j => `
+    <article class="job-card" role="listitem" tabindex="0"
+      onclick="openJobDetail(${j.id})"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openJobDetail(${j.id})"
+      aria-label="${j.title}, ${j.company}">
+      ${appliedIds.includes(j.id) ? '<div style="position:absolute;top:1rem;right:1rem;background:var(--green-100);color:var(--green-600);font-family:var(--font-ui);font-size:.75rem;font-weight:700;padding:.2rem .7rem;border-radius:999px;">✓ Өтінім берілді</div>' : ''}
+      <div class="job-card-top">
+        <div style="display:flex;gap:.75rem;align-items:flex-start;">
+          <div class="company-logo">${j.company.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+          <div><div class="job-title">${j.title}</div><div class="job-company">${j.company}</div></div>
+        </div>
+        <span class="job-salary">${j.salary}</span>
+      </div>
+      <div class="job-meta"><span class="meta-item">📍 ${j.location}</span><span class="job-type-badge">${j.type}</span>${j.experience ? `<span class="meta-item" style="color:var(--blue-600);font-size:.8rem;">🎓 ${j.experience}</span>` : ''}</div>
+      <div class="job-tags">${j.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="job-access">${j.accessibility.map(a=>`<span class="access-badge">✓ ${a}</span>`).join('')}</div>
+    </article>`).join('');
+  announce(filtered.length + ' жұмыс орны табылды');
+}
+
+function searchJobs() { renderJobs(); }
+
+function filterType(btn, type) {
+  activeTypeFilter = type;
+  document.querySelectorAll('.filter-chip').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed','false'); });
+  btn.classList.add('selected'); btn.setAttribute('aria-pressed','true');
+  renderJobs();
+}
+function toggleAccessTag(btn, tag) {
+  const idx = activeAccessTags.indexOf(tag);
+  if (idx === -1) { activeAccessTags.push(tag); btn.classList.add('selected'); btn.setAttribute('aria-pressed','true'); }
+  else { activeAccessTags.splice(idx,1); btn.classList.remove('selected'); btn.setAttribute('aria-pressed','false'); }
+  renderJobs();
+}
+
+// ── Жұмыс толық ақпараты ──────────────────────────────────────────────────
+function openJobDetail(id) {
+  selectedJob = jobs.find(j => j.id === id);
+  if (!selectedJob) return;
+  document.getElementById('jd-company').textContent = selectedJob.company;
+  document.getElementById('job-modal-title').textContent = selectedJob.title;
+  document.getElementById('jd-salary').textContent = selectedJob.salary;
+  document.getElementById('jd-meta').textContent = selectedJob.location + ' · ' + selectedJob.type;
+  document.getElementById('jd-desc').textContent = selectedJob.description;
+  document.getElementById('jd-access').innerHTML = selectedJob.accessibility.map(a => `<span class="access-badge" style="margin:.2rem;">✓ ${a}</span>`).join('');
+  document.getElementById('jd-tags').innerHTML = selectedJob.tags.map(t => `<span class="tag">${t}</span>`).join(' ');
+  const applied = currentUser?.appliedJobs?.includes(selectedJob.id);
+  document.getElementById('apply-btn').textContent = applied ? '✓ Өтінім берілді' : 'Өтінім беру';
+  document.getElementById('apply-btn').disabled = applied;
+  document.getElementById('modal-job').classList.add('open');
+  document.getElementById('job-modal-title').focus();
+}
+
+function applyJob() {
+  if (!currentUser) { closeModal('modal-job'); openModal('login'); showToast('Өтінім беру үшін жүйеге кіріңіз.'); return; }
+  if (currentUser.role === 'employer') { showToast('Жұмыс берушілер өтінім бере алмайды.', 'error'); return; }
+  if (!currentUser.appliedJobs) currentUser.appliedJobs = [];
+  if (currentUser.appliedJobs.includes(selectedJob.id)) { showToast('Сіз бұрын өтінім бердіңіз.'); return; }
+  currentUser.appliedJobs.push(selectedJob.id);
+  // sync to MOCK_USERS
+  const u = MOCK_USERS.find(u => u.id === currentUser.id);
+  if (u) u.appliedJobs = currentUser.appliedJobs;
+  document.getElementById('apply-btn').textContent = '✓ Өтінім берілді';
+  document.getElementById('apply-btn').disabled = true;
+  showToast(selectedJob.title + ' лауазымына өтінім жіберілді!', 'success');
+  renderJobs();
+  closeModal('modal-job');
+}
+
+// ── Жұмыс жариялау / өңдеу ────────────────────────────────────────────────
+const ACC_IDS = ['acc-remote','acc-flex','acc-wheel','acc-sign','acc-screen','acc-tech','acc-noise'];
+
+function openPostJob(editId) {
+  const modal = document.getElementById('modal-post-job');
+  document.getElementById('post-job-title').textContent = editId ? 'Жұмысты өңдеу' : 'Жұмыс жариялау';
+  document.getElementById('edit-job-id').value = editId || '';
+  if (editId) {
+    const j = jobs.find(j => j.id === editId);
+    if (!j) return;
+    document.getElementById('pj-title').value = j.title;
+    document.getElementById('pj-type').value = j.type;
+    document.getElementById('pj-location').value = j.location;
+    document.getElementById('pj-salary').value = j.salary;
+    document.getElementById('pj-desc').value = j.description;
+    document.getElementById('pj-tags').value = j.tags.join(', ');
+    ACC_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      el.checked = j.accessibility.includes(el.value);
+    });
+  } else {
+    ['pj-title','pj-location','pj-salary','pj-desc','pj-tags'].forEach(id => document.getElementById(id).value = '');
+    ACC_IDS.forEach(id => document.getElementById(id).checked = false);
+  }
+  document.getElementById('pj-error').style.display = 'none';
+  modal.classList.add('open');
+  document.getElementById('pj-title').focus();
+}
+
+function saveJob() {
+  const title = document.getElementById('pj-title').value.trim();
+  const type = document.getElementById('pj-type').value;
+  const location = document.getElementById('pj-location').value.trim();
+  const salary = document.getElementById('pj-salary').value.trim();
+  const desc = document.getElementById('pj-desc').value.trim();
+  const tagsRaw = document.getElementById('pj-tags').value.trim();
+  const errEl = document.getElementById('pj-error');
+  errEl.style.display = 'none';
+  if (!title || !location || !salary || !desc) { errEl.textContent = 'Барлық * өрістерді толтырыңыз.'; errEl.style.display = 'block'; return; }
+  const accessibility = ACC_IDS.map(id => document.getElementById(id)).filter(el => el.checked).map(el => el.value);
+  const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [];
+  const editId = document.getElementById('edit-job-id').value;
+  if (editId) {
+    const idx = jobs.findIndex(j => j.id === parseInt(editId));
+    if (idx !== -1) Object.assign(jobs[idx], { title, type, location, salary, description: desc, tags, accessibility });
+    showToast('Жұмыс хабарландыруы жаңартылды!', 'success');
+  } else {
+    const cityFromLocation = location.split(' ')[0];
+    const newJob = { id: nextJobId++, employerId: currentUser.id, title, company: currentUser.company || currentUser.name, type, location, city: cityFromLocation, experience: '', salary, description: desc, tags, accessibility, active: true, postedAt: new Date().toISOString() };
+    jobs.push(newJob);
+    if (!currentUser.postedJobs) currentUser.postedJobs = [];
+    currentUser.postedJobs.push(newJob.id);
+    const u = MOCK_USERS.find(u => u.id === currentUser.id);
+    if (u) { if (!u.postedJobs) u.postedJobs = []; u.postedJobs.push(newJob.id); }
+    showToast('Жұмыс сәтті жарияланды!', 'success');
+  }
+  closeModal('modal-post-job');
+  renderJobs();
+  renderDashboard();
+}
+
+function toggleJobActive(id) {
+  const j = jobs.find(j => j.id === id);
+  if (!j) return;
+  j.active = !j.active;
+  showToast(j.active ? 'Хабарландыру белсендірілді.' : 'Хабарландыру тоқтатылды.');
+  renderDashboard();
+  renderJobs();
+}
+
+function deleteJob(id) {
+  if (!confirm('Бұл жұмыс хабарландыруын жою керек пе?')) return;
+  jobs = jobs.filter(j => j.id !== id);
+  if (currentUser.postedJobs) currentUser.postedJobs = currentUser.postedJobs.filter(i => i !== id);
+  showToast('Жұмыс хабарландыруы жойылды.', 'success');
+  renderDashboard(); renderJobs();
+}
+
+// ── Басқару тақтасы ────────────────────────────────────────────────────────
+function renderDashboard() {
+  if (!currentUser) { showPage('home'); openModal('login'); return; }
+  document.getElementById('dashboard-greeting').textContent = 'Қайта оралуыңызбен, ' + currentUser.name;
+
+  if (currentUser.role === 'employer') {
+    document.getElementById('dashboard-sub').textContent = 'Жұмыс хабарландыруларыңызды басқарыңыз';
+    const myJobs = jobs.filter(j => j.employerId === currentUser.id);
+    const activeCount = myJobs.filter(j => j.active).length;
+    document.getElementById('dashboard-stats').innerHTML = `
+      <div class="stat-card"><div class="stat-icon">📋</div><div><div class="stat-label">Барлық хабарландырулар</div><div class="stat-value">${myJobs.length}</div></div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div><div class="stat-label">Белсенді</div><div class="stat-value">${activeCount}</div></div></div>
+      <div class="stat-card"><div class="stat-icon">👥</div><div><div class="stat-label">Өтінімдер (барлығы)</div><div class="stat-value">${myJobs.length * 3}</div></div></div>`;
+
+    document.getElementById('dashboard-content').innerHTML = `
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Менің жұмыс хабарландыруларым</h3>
+          <button class="btn btn-yellow btn-sm" onclick="openPostJob()">+ Жаңа жұмыс</button>
+        </div>
+        ${myJobs.length === 0 ? '<p style="color:var(--gray-500);padding:1rem 0;">Әлі жұмыс жарияланбаған.</p>' :
+          myJobs.map(j => `
+            <div class="manage-job-row">
+              <div class="manage-job-info">
+                <div class="manage-job-title">${j.title}</div>
+                <div class="manage-job-meta">📍 ${j.location} · ${j.type} · ${j.salary}</div>
+              </div>
+              <span class="status-badge ${j.active ? 'status-active' : 'status-paused'}">${j.active ? 'Белсенді' : 'Тоқтатылған'}</span>
+              <div class="manage-job-actions">
+                <button class="btn btn-sm btn-secondary" onclick="openPostJob(${j.id})">Өңдеу</button>
+                <button class="btn btn-sm" style="background:var(--gray-100);border:1px solid var(--gray-300);color:var(--gray-700);" onclick="toggleJobActive(${j.id})">${j.active ? 'Тоқтату' : 'Белсендіру'}</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteJob(${j.id})">Жою</button>
+              </div>
+            </div>`).join('')}
+      </div>
+      <div class="section-card" style="margin-top:1.5rem;">
+        <div class="section-card-header"><h3>Жақында түскен өтінімдер</h3></div>
+        <p style="color:var(--gray-500);font-size:.95rem;">Өтінімдерді басқару мүмкіндігі жуырда іске қосылады.</p>
+      </div>`;
+
+  } else {
+    const appliedCount = (currentUser.appliedJobs || []).length;
+    const savedCount = (currentUser.savedJobs || []).length;
+    document.getElementById('dashboard-sub').textContent = 'Өтінімдеріңіз бен белсенділігіңізді қадағалаңыз';
+    document.getElementById('dashboard-stats').innerHTML = `
+      <div class="stat-card"><div class="stat-icon">📩</div><div><div class="stat-label">Берілген өтінімдер</div><div class="stat-value" id="applied-count">${appliedCount}</div></div></div>
+      <div class="stat-card"><div class="stat-icon">🔖</div><div><div class="stat-label">Сақталған жұмыстар</div><div class="stat-value">${savedCount}</div></div></div>
+      <div class="stat-card"><div class="stat-icon">📬</div><div><div class="stat-label">Сұхбатқа шақырулар</div><div class="stat-value">0</div></div></div>`;
+
+    const appliedJobs = jobs.filter(j => (currentUser.appliedJobs || []).includes(j.id));
+    document.getElementById('dashboard-content').innerHTML = `
+      <div class="section-card">
+        <div class="section-card-header"><h3>Менің өтінімдерім <span class="apply-counter">${appliedCount}</span></h3></div>
+        ${appliedJobs.length === 0
+          ? `<p style="color:var(--gray-500);padding:1rem 0;">Әлі өтінім берілмеген.</p>
+             <button class="btn btn-primary btn-sm" onclick="showPage('home')">Жұмыс орындарын шолу</button>`
+          : appliedJobs.map(j => `
+            <div class="manage-job-row">
+              <div class="manage-job-info">
+                <div class="manage-job-title">${j.title}</div>
+                <div class="manage-job-meta">${j.company} · 📍 ${j.location} · ${j.salary}</div>
+              </div>
+              <span class="status-badge status-active">Өтінім берілді</span>
+              <div class="manage-job-actions">
+                <button class="btn btn-sm btn-secondary" onclick="openJobDetail(${j.id});closeModal('modal-job')">Қарау</button>
+              </div>
+            </div>`).join('')}
+      </div>
+      <div class="section-card" style="margin-top:1.5rem;">
+        <div class="section-card-header"><h3>Ұсынылатын жұмыстар</h3></div>
+        <div class="jobs-grid">
+          ${jobs.filter(j => j.active && !appliedJobs.find(a => a.id === j.id)).slice(0, 2).map(j => `
+            <article class="job-card" style="cursor:pointer;" onclick="openJobDetail(${j.id})">
+              <div class="job-card-top"><div style="display:flex;gap:.75rem;align-items:flex-start;"><div class="company-logo">${j.company.split(' ').map(w=>w[0]).slice(0,2).join('')}</div><div><div class="job-title">${j.title}</div><div class="job-company">${j.company}</div></div></div><span class="job-salary">${j.salary}</span></div>
+              <div class="job-meta"><span class="meta-item">📍 ${j.location}</span><span class="job-type-badge">${j.type}</span></div>
+              <div class="job-access">${j.accessibility.slice(0,2).map(a=>`<span class="access-badge">✓ ${a}</span>`).join('')}</div>
+            </article>`).join('')}
+        </div>
+      </div>`;
+  }
+}
+
+// ── Профиль ────────────────────────────────────────────────────────────────
+function renderProfile() {
+  if (!currentUser) { showPage('home'); openModal('login'); return; }
+  const isEmployer = currentUser.role === 'employer';
+  const initials = currentUser.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+
+  let html = `
+    <div class="profile-hero">
+      <div class="profile-avatar">${initials}</div>
+      <div>
+        <div class="profile-name">${currentUser.name}</div>
+        <div class="profile-role-badge">${isEmployer ? '🏢 Жұмыс беруші' : '👤 Жұмыс іздеуші'}</div>
+      </div>
+      <button class="btn btn-yellow btn-sm" style="margin-left:auto;" onclick="openEditProfile()">Өңдеу</button>
+    </div>`;
+
+  if (isEmployer) {
+    const myJobs = jobs.filter(j => j.employerId === currentUser.id);
+    html += `
+      <div class="profile-grid">
+        <div>
+          <div class="section-card">
+            <div class="section-card-header"><h3>Компания туралы</h3></div>
+            <div class="info-row"><span class="info-label">Компания атауы</span><span class="info-value">${currentUser.company || '—'}</span></div>
+            <div class="info-row"><span class="info-label">Сала</span><span class="info-value">${currentUser.industry || '—'}</span></div>
+            <div class="info-row"><span class="info-label">Веб-сайт</span><span class="info-value">${currentUser.website || '—'}</span></div>
+            <div class="info-row"><span class="info-label">Қала</span><span class="info-value">${currentUser.city || '—'}</span></div>
+            <div class="info-row"><span class="info-label">Телефон</span><span class="info-value">${currentUser.phone || '—'}</span></div>
+            <div class="info-row"><span class="info-label">Электрондық пошта</span><span class="info-value">${currentUser.email}</span></div>
+          </div>
+          <div class="section-card" style="margin-top:1rem;">
+            <div class="section-card-header"><h3>Компания туралы</h3></div>
+            <p style="font-size:.95rem;color:var(--gray-700);">${currentUser.bio || 'Әлі сипаттама жазылмаған.'}</p>
+          </div>
+        </div>
+        <div>
+          <div class="section-card">
+            <div class="section-card-header"><h3>Менің хабарландыруларым <span class="apply-counter">${myJobs.length}</span></h3><button class="btn btn-yellow btn-sm" onclick="openPostJob()">+ Жаңа</button></div>
+            ${myJobs.length === 0 ? '<p style="color:var(--gray-500);">Жұмыс хабарландырулары жоқ.</p>' :
+              myJobs.map(j => `<div style="padding:.6rem 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;">
+                <div><div style="font-family:var(--font-ui);font-weight:600;font-size:.9rem;color:var(--blue-800);">${j.title}</div><div style="font-size:.8rem;color:var(--gray-500);">${j.type} · ${j.location}</div></div>
+                <span class="status-badge ${j.active ? 'status-active' : 'status-paused'}">${j.active ? 'Белсенді' : 'Тоқтатылған'}</span>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+  } else {
+    const appliedCount = (currentUser.appliedJobs || []).length;
+    html += `
+      <div class="profile-grid">
+        <div>
+          <div class="section-card">
+            <div class="section-card-header"><h3>Жеке ақпарат</h3></div>
+            <div class="info-row"><span class="info-label">Толық атауы</span><span class="info-value">${currentUser.name}</span></div>
+            <div class="info-row"><span class="info-label">Электрондық пошта</span><span class="info-value">${currentUser.email}</span></div>
+            <div class="info-row"><span class="info-label">Телефон</span><span class="info-value">${currentUser.phone || '—'}</span></div>
+            <div class="info-row"><span class="info-label">Қала</span><span class="info-value">${currentUser.city || '—'}</span></div>
+            <div class="info-row"><span class="info-label">Мүгедектік / қажеттілік</span><span class="info-value">${currentUser.disability || '—'}</span></div>
+          </div>
+          <div class="section-card" style="margin-top:1rem;">
+            <div class="section-card-header"><h3>Мен туралы</h3></div>
+            <p style="font-size:.95rem;color:var(--gray-700);">${currentUser.bio || 'Әлі сипаттама жазылмаған.'}</p>
+          </div>
+        </div>
+        <div>
+          <div class="section-card">
+            <div class="section-card-header"><h3>Дағдыларым</h3></div>
+            <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+              ${(currentUser.skills || []).length > 0
+                ? (currentUser.skills).map(s => `<span class="tag">${s}</span>`).join('')
+                : '<p style="color:var(--gray-500);font-size:.9rem;">Дағдылар қосылмаған.</p>'}
+            </div>
+          </div>
+          <div class="section-card" style="margin-top:1rem;">
+            <div class="section-card-header"><h3>Белсенділік <span class="apply-counter">${appliedCount}</span></h3></div>
+            <div class="info-row"><span class="info-label">Берілген өтінімдер</span><span class="info-value" style="font-family:var(--font-ui);font-weight:700;font-size:1.1rem;color:var(--blue-700);">${appliedCount}</span></div>
+            <div class="info-row"><span class="info-label">Сақталған жұмыстар</span><span class="info-value">${(currentUser.savedJobs||[]).length}</span></div>
+            <div class="info-row"><span class="info-label">Сұхбатқа шақырулар</span><span class="info-value">0</span></div>
+            ${appliedCount > 0 ? `<button class="btn btn-secondary btn-sm" style="margin-top:.75rem;" onclick="showPage('dashboard')">Барлық өтінімдерді қарау</button>` : ''}
+          </div>
+        </div>
+      </div>`;
+  }
+  document.getElementById('profile-content').innerHTML = html;
+}
+
+// ── Профиль өңдеу ──────────────────────────────────────────────────────────
+function openEditProfile() {
+  const isEmployer = currentUser.role === 'employer';
+  let formHtml = '';
+  if (isEmployer) {
+    formHtml = `
+      <div class="form-group"><label class="form-label" for="ep-name">Компания атауы</label><input class="form-input" id="ep-name" value="${currentUser.company || currentUser.name}" /></div>
+      <div class="form-group"><label class="form-label" for="ep-industry">Сала</label><input class="form-input" id="ep-industry" value="${currentUser.industry || ''}" placeholder="мыс. IT, Денсаулық сақтау…" /></div>
+      <div class="form-group"><label class="form-label" for="ep-website">Веб-сайт</label><input class="form-input" id="ep-website" value="${currentUser.website || ''}" placeholder="company.kz" /></div>
+      <div class="form-group"><label class="form-label" for="ep-city">Қала</label><input class="form-input" id="ep-city" value="${currentUser.city || ''}" placeholder="Алматы" /></div>
+      <div class="form-group"><label class="form-label" for="ep-phone">Телефон</label><input class="form-input" id="ep-phone" value="${currentUser.phone || ''}" placeholder="+7 (777) 000-00-00" /></div>
+      <div class="form-group"><label class="form-label" for="ep-bio">Компания туралы</label><textarea class="form-textarea" id="ep-bio">${currentUser.bio || ''}</textarea></div>`;
+  } else {
+    formHtml = `
+      <div class="form-group"><label class="form-label" for="ep-name">Толық аты-жөні</label><input class="form-input" id="ep-name" value="${currentUser.name}" /></div>
+      <div class="form-group"><label class="form-label" for="ep-city">Қала</label><input class="form-input" id="ep-city" value="${currentUser.city || ''}" placeholder="Алматы" /></div>
+      <div class="form-group"><label class="form-label" for="ep-phone">Телефон</label><input class="form-input" id="ep-phone" value="${currentUser.phone || ''}" placeholder="+7 (777) 000-00-00" /></div>
+      <div class="form-group"><label class="form-label" for="ep-disability">Мүгедектік / Қолжетімділік қажеттіліктері</label><input class="form-input" id="ep-disability" value="${currentUser.disability || ''}" /></div>
+      <div class="form-group"><label class="form-label" for="ep-skills">Дағдылар (үтірмен бөліңіз)</label><input class="form-input" id="ep-skills" value="${(currentUser.skills || []).join(', ')}" placeholder="мыс. JavaScript, React, CSS" /></div>
+      <div class="form-group"><label class="form-label" for="ep-bio">Мен туралы</label><textarea class="form-textarea" id="ep-bio">${currentUser.bio || ''}</textarea></div>`;
+  }
+  document.getElementById('edit-profile-form').innerHTML = formHtml;
+  document.getElementById('modal-edit-profile').classList.add('open');
+}
+
+function saveProfile() {
+  const isEmployer = currentUser.role === 'employer';
+  const name = document.getElementById('ep-name').value.trim();
+  const city = document.getElementById('ep-city').value.trim();
+  const phone = document.getElementById('ep-phone').value.trim();
+  const bio = document.getElementById('ep-bio').value.trim();
+  if (!name) { showToast('Атауы бос болмауы керек.', 'error'); return; }
+  if (isEmployer) {
+    currentUser.company = name;
+    currentUser.industry = document.getElementById('ep-industry').value.trim();
+    currentUser.website = document.getElementById('ep-website').value.trim();
+  } else {
+    currentUser.name = name;
+    const skillsRaw = document.getElementById('ep-skills').value.trim();
+    currentUser.skills = skillsRaw ? skillsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+    currentUser.disability = document.getElementById('ep-disability').value.trim();
+  }
+  currentUser.city = city;
+  currentUser.phone = phone;
+  currentUser.bio = bio;
+  const u = MOCK_USERS.find(u => u.id === currentUser.id);
+  if (u) Object.assign(u, currentUser);
+  const btn = document.getElementById('user-avatar-btn');
+  btn.textContent = currentUser.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  closeModal('modal-edit-profile');
+  renderProfile();
+  showToast('Профиль сәтті жаңартылды!', 'success');
+}
+
+// ── Мобильді навигация ─────────────────────────────────────────────────────
+function toggleMobileNav() {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.getElementById('hamburger-btn');
+  const isOpen = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(isOpen));
+  btn.textContent = isOpen ? '✕' : '☰';
+}
+
+// ── Toast ──────────────────────────────────────────────────────────────────
+function showToast(msg, type = '') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.textContent = msg;
+  toast.setAttribute('role','status');
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3200);
+}
+
+function announce(msg) {
+  const el = document.getElementById('live-region');
+  el.textContent = '';
+  setTimeout(() => { el.textContent = msg; }, 50);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+});
+
+// ── Бастапқы іске қосу ─────────────────────────────────────────────────────
+renderJobs();
+document.getElementById('search-input').addEventListener('input', () => renderJobs());
+</script>
+</body>
+</html>
